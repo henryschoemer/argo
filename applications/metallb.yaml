@@ -1,20 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argocd
-  namespace: argocd
+  name: metallb
+  namespace: metallb-system
 spec:
   project: infra
   sources:
     - repoURL: https://github.com/henryschoemer/argo.git
       targetRevision: HEAD
-      path: charts/argo-cd
+      path: charts/metallb
       helm:
         valueFiles:
-          - ../../values/argocd.yaml
+          - ../../values/metallb.yaml
     - repoURL: https://github.com/henryschoemer/argo.git
       targetRevision: HEAD
-      path: manifests/argocd
+      path: manifests/metallb
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: metallb-system
